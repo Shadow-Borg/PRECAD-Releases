@@ -1,0 +1,41 @@
+name: Build PRECAD download bundle
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable PRECAD release tag to bundle
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# Only one writer may advance the public download manifest at a time.
+concurrency:
+  group: precad-public-download-bundle
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    if: >-
+      github.repository == 'Shadow-Borg/PRECAD-Releases' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.release.draft == false &&
+        github.event.release.prerelease == false &&
+        startsWith(github.event.release.name, 'PRECAD ')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out maintained bundling instructions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify, bundle and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: python3 scripts/build_bundle.py --tag "$RELEASE_TAG" --publish
