@@ -151,12 +151,14 @@ Website: https://cs-studio-software.pages.dev/precad/
     with zipfile.ZipFile(bundle, 'w', compression=zipfile.ZIP_STORED, allowZip64=True) as archive:
         for path in (precad_path, beam_path):
             info = zipfile.ZipInfo(path.name, date_time=date_time)
+            info.create_system = 3  # Identical ZIP metadata on Windows and Linux.
             info.external_attr = 0o100644 << 16
             with path.open('rb') as source, archive.open(info, 'w', force_zip64=True) as destination:
                 shutil.copyfileobj(source, destination, length=1024 * 1024)
         for name, content in [('README.txt', readme), ('manifest.json', json.dumps(manifest, indent=2) + '\n'),
                               ('SHA256SUMS.txt', checksums)]:
             info = zipfile.ZipInfo(name, date_time=date_time)
+            info.create_system = 3  # Identical ZIP metadata on Windows and Linux.
             info.external_attr = 0o100644 << 16
             archive.writestr(info, content.encode('utf-8'))
     with zipfile.ZipFile(bundle) as archive:
