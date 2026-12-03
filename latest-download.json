@@ -1,17 +1,17 @@
 [
   {
-    "tag_name": "v1.38.5-20261203d",
-    "name": "PRECAD 1.38.5 (3 December 2026, update d)",
-    "published_at": "2026-12-03T10:56:39Z",
+    "tag_name": "v1.38.5-20261203e",
+    "name": "PRECAD 1.38.5 (3 December 2026, update e)",
+    "published_at": "2026-12-03T11:59:38Z",
     "prerelease": false,
     "draft": false,
     "assets": [
       {
         "name": "PRECAD-1.38.5-with-Beam-Delivery-2026.11.12.3-Windows.zip",
         "state": "uploaded",
-        "size": 99972786,
-        "browser_download_url": "https://github.com/Shadow-Borg/PRECAD-Releases/releases/download/v1.38.5-20261203d/PRECAD-1.38.5-with-Beam-Delivery-2026.11.12.3-Windows.zip",
-        "digest": "sha256:ee43bc4d27a1749c2992ae407f3028ffccd2f9bc7cdb8367abab561842582aba"
+        "size": 99976570,
+        "browser_download_url": "https://github.com/Shadow-Borg/PRECAD-Releases/releases/download/v1.38.5-20261203e/PRECAD-1.38.5-with-Beam-Delivery-2026.11.12.3-Windows.zip",
+        "digest": "sha256:9ad7cea474460640397edaee946d759a1b3068064d88f859ac934bc8ad0820bd"
       }
     ]
   }
